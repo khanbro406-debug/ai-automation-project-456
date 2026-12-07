@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Фитнес-клуб «Пульс»</title>
+    <!-- Сюда, в head, встают код счётчика Метрики и код контейнера Тег Менеджера. -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="#">Пульс</a>
+        <nav class="nav">
+          <a href="#directions">Направления</a>
+          <a href="#prices">Тарифы</a>
+          <a href="#lead-form">Записаться</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>Фитнес-клуб «Пульс»</h1>
+          <p class="hero__lead">
+            Тренажёрный зал, бассейн, йога и персональные тренеры в одном клубе. Открыты каждый день
+            с 7:00 до 23:00.
+          </p>
+        </div>
+      </section>
+
+      <section id="directions" class="section">
+        <div class="container">
+          <h2>Направления</h2>
+          <ul class="cards">
+            <li class="card">
+              <h3>Тренажёрный зал</h3>
+              <p>Свободные веса, кардиозона и функциональная зона с тренером на смене.</p>
+            </li>
+            <li class="card">
+              <h3>Бассейн</h3>
+              <p>25 метров, шесть дорожек, аквааэробика по вечерам.</p>
+            </li>
+            <li class="card">
+              <h3>Йога</h3>
+              <p>Хатха и йога для спины утром и вечером, группы до 12 человек.</p>
+            </li>
+            <li class="card">
+              <h3>Персональные тренировки</h3>
+              <p>Программа под вашу цель и тренер, который ведёт вас от первого занятия.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="prices" class="section section--muted">
+        <div class="container">
+          <h2>Тарифы</h2>
+          <ul class="cards cards--prices">
+            <li class="card">
+              <h3>Разовое посещение</h3>
+              <p class="price">900 ₽</p>
+              <p>Зал или бассейн на один день.</p>
+            </li>
+            <li class="card card--accent">
+              <h3>Абонемент на месяц</h3>
+              <p class="price">4 500 ₽</p>
+              <p>Все направления без ограничений.</p>
+            </li>
+            <li class="card">
+              <h3>Абонемент на год</h3>
+              <p class="price">36 000 ₽</p>
+              <p>Все направления и две персональные тренировки в подарок.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div id="promo" class="promo">
+            <div>
+              <p class="promo__title">Первая тренировка бесплатно</p>
+              <p>Приходите познакомиться с клубом и тренером, это ни к чему не обязывает.</p>
+            </div>
+            <a id="promo-button" class="button button--light" href="#lead-form">Записаться</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--muted">
+        <div class="container container--narrow">
+          <h2>Запись в клуб</h2>
+          <p>Оставьте заявку, и менеджер перезвонит вам в течение часа.</p>
+          <form id="lead-form" class="form" novalidate>
+            <label>
+              Имя
+              <input name="name" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              Телефон
+              <input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required />
+            </label>
+            <label>
+              Комментарий
+              <textarea name="comment" rows="3" placeholder="Что хотите попробовать и когда удобно приходить"></textarea>
+            </label>
+            <button class="button" type="submit">Отправить</button>
+            <p id="form-message" class="form__message" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Фитнес-клуб «Пульс», учебный сайт проекта Хекслета</div>
+    </footer>
+
+    <!-- Отправку формы в n8n и события для Тег Менеджера вы пишете в script.js. -->
+    <script src="script.js"></script>
+  </body>
+</html>
