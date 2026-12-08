@@ -28,7 +28,7 @@ cd ai-automation-project-456
 ## Использование
 
 Панель n8n: https://153-51-182-95.sslip.io
-Сайт клуба: [https://app-01a25161-db3f-7f2d-9327-8420f66cf46f-storage.website.yandexcloud.net/](https://app-01a25161-db3f-7f2d-9327-8420f66cf46f-storage.website.yandexcloud.net/)
+Сайт клуба: [https://app-01a25161-db3f-7f2d-9327-8420f66cf46f-storage.website.yandexcloud.net](https://app-01a25161-db3f-7f2d-9327-8420f66cf46f-storage.website.yandexcloud.net)
 Номер счётчика Яндекс Метрики: 114937232
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
