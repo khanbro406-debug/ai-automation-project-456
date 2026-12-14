@@ -6,7 +6,9 @@
         "httpMethod": "POST",
         "path": "lead",
         "responseMode": "responseNode",
-        "options": {}
+        "options": {
+          "allowedOrigins": "https://app-01a25161-db3f-7f2d-9327-8420f66cf46f-storage.website.yandexcloud.net"
+        }
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
@@ -319,7 +321,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "46ce08e3-4665-4cb0-8eda-2140fb2feb70",
+  "versionId": "d8d29fca-e01c-432a-ae3e-2dda9fb0c677",
   "meta": {
     "instanceId": "0423be4ac8f3f8b5ae2c6688433864960c1dab273ebfaf89e92ee40ab4c1f29c"
   },
