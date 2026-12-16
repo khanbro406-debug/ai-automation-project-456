@@ -39,7 +39,7 @@
       "typeVersion": 1.5,
       "position": [
         432,
-        -160
+        -480
       ],
       "id": "fafd4ec5-f329-4d7f-b3dc-b23da48eef43",
       "name": "Respond to Webhook"
@@ -59,6 +59,9 @@
             "name": "={{ $json.body.name }}",
             "phone": "={{ $json.body.phone }}",
             "comment": "={{ $json.body.comment || '' }}",
+            "interest": "не определён",
+            "direction": "",
+            "preferred_time": "",
             "utm_source": "={{ $json.body.utm_source || '' }}",
             "utm_medium": "={{ $json.body.utm_medium || '' }}",
             "utm_campaign": "={{ $json.body.utm_campaign || '' }}",
@@ -90,6 +93,36 @@
             {
               "id": "comment",
               "displayName": "comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "interest",
+              "displayName": "interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "preferred_time",
+              "displayName": "preferred_time",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -191,6 +224,227 @@
       ],
       "id": "15d464df-c11b-4d4f-adb1-25c73f6124c0",
       "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ String($json.comment || '') }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Пробная тренировка",
+              "description": "Клиент хочет прийти на пробное занятие или попробовать тренировку до покупки абонемента."
+            },
+            {
+              "category": "Абонемент",
+              "description": "Клиент прямо интересуется покупкой или условиями абонемента, карты или пакета посещений."
+            },
+            {
+              "category": "Персональные тренировки",
+              "description": "Клиент хочет индивидуальные занятия, персональную программу или тренировки с персональным тренером."
+            }
+          ]
+        },
+        "options": {
+          "multiClass": false,
+          "fallback": "other",
+          "includeConfidenceScores": true,
+          "enableAutoFixing": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        80
+      ],
+      "id": "cfae6e71-0238-42b2-873e-e1a44361cbb4",
+      "name": "Text Classifier",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst classification = item.json.classification || {};\nconst categories = ['Пробная тренировка', 'Абонемент', 'Персональные тренировки'];\nconst interest = categories.includes(classification.category)\n  ? classification.category\n  : 'не определён';\n\nreturn [{\n  json: {\n    ...item.json,\n    interest,\n    direction: '',\n    preferred_time: ''\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        80
+      ],
+      "id": "80d01cd0-ff61-4fda-a8d1-23a0ff461ba4",
+      "name": "Set interest"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3faaa9bd-e85b-49d1-97f2-b1ca1b139dc4",
+              "leftValue": "={{ $json.interest }}",
+              "rightValue": "не определён",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        960,
+        80
+      ],
+      "id": "8087c1f1-2177-424f-8567-4008bbc1e21c",
+      "name": "If interest is unresolved"
+    },
+    {
+      "parameters": {
+        "text": "={{ String($json.comment || '') }}",
+        "schemaType": "fromAttributes",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "direction",
+              "type": "string",
+              "description": "Извлеки направление занятий, которое клиент хочет попробовать или обсуждает. Верни короткое название, например «йога», «бассейн» или «тренажёрный зал». Если направление не указано, верни пустую строку.",
+              "required": false
+            },
+            {
+              "name": "preferred_time",
+              "type": "string",
+              "description": "Извлеки удобное клиенту время или дни занятий и верни кратко, например «вечером» или «по будням после 18:00». Если время не указано, верни пустую строку.",
+              "required": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        192
+      ],
+      "id": "d9acbb2f-0dd3-494f-9a41-33e80989c6df",
+      "name": "Information Extractor",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst source = $('Set interest').first().json;\nconst output = item.json.output;\nconst hasExtraction = output && typeof output === 'object' && !Array.isArray(output);\n\nreturn [{\n  json: {\n    id: source.id,\n    interest: hasExtraction ? source.interest : 'не определён',\n    direction: hasExtraction ? String(output.direction ?? '') : '',\n    preferred_time: hasExtraction ? String(output.preferred_time ?? '') : ''\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        192
+      ],
+      "id": "d71001ed-f079-4503-90a9-478ee5103c0d",
+      "name": "Prepare extracted fields"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt://<идентификатор-каталога>/yandexgpt/latest",
+          "mode": "id"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1200,
+        384
+      ],
+      "id": "7e0ef003-154b-45d5-88ce-89dba21155ad",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "nafIa5wvOOCylWOh",
+          "mode": "list",
+          "cachedResultName": "Заявки",
+          "cachedResultUrl": "/projects/HhE1hVw6vaPZtsD3/datatables/nafIa5wvOOCylWOh"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "interest": "={{ $json.interest }}",
+            "direction": "={{ $json.direction }}",
+            "preferred_time": "={{ $json.preferred_time }}"
+          },
+          "schema": [
+            {
+              "id": "interest",
+              "displayName": "interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "preferred_time",
+              "displayName": "preferred_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        80
+      ],
+      "id": "b5994ce9-31b6-4907-b59c-acf4e37a59ac",
+      "name": "Update parsed request"
     },
     {
       "parameters": {
