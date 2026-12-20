@@ -11,16 +11,15 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
       "position": [
-        -720,
-        0
+        -288,
+        -32
       ],
-      "id": "3f61903b-27a4-4ece-84db-685c9d84978f",
+      "id": "e5e59530-ca55-476b-9acc-f91832f0326c",
       "name": "Webhook",
-      "webhookId": "defd5c1c-b843-488a-acf5-698bb21d7331"
+      "webhookId": "1cf47aeb-d7b7-4f9e-96f3-300abf4cbc36"
     },
     {
       "parameters": {
-        "resource": "row",
         "operation": "get",
         "dataTableId": {
           "__rl": true,
@@ -29,28 +28,22 @@
           "cachedResultName": "Заявки",
           "cachedResultUrl": "/projects/HhE1hVw6vaPZtsD3/datatables/nafIa5wvOOCylWOh"
         },
-        "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
-              "keyName": "id",
-              "condition": "eq",
               "keyValue": "={{ $json.body.id }}"
             }
           ]
-        },
-        "returnAll": false,
-        "limit": 1,
-        "orderBy": false
+        }
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        -480,
-        0
+        -48,
+        -48
       ],
-      "id": "c5c1fbb0-80c4-4078-8ed8-bd31e59c19d1",
-      "name": "Find lead by ID",
+      "id": "9d84950c-effa-444c-8e28-4fdbd4052315",
+      "name": "Get row(s)",
       "alwaysOutputData": true
     },
     {
@@ -59,12 +52,12 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "loose",
+            "typeValidation": "strict",
             "version": 4
           },
           "conditions": [
             {
-              "id": "e9c691dc-74a0-4bfc-a2a5-1b9547051327",
+              "id": "52283814-dc50-4ff0-829c-e61860ea6031",
               "leftValue": "={{ Number($json.id || 0) }}",
               "rightValue": 0,
               "operator": {
@@ -75,105 +68,19 @@
           ],
           "combinator": "and"
         },
-        "looseTypeValidation": true,
         "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -240,
-        0
+        160,
+        -48
       ],
-      "id": "80018e3d-f83e-4b8b-901c-cca44b632664",
-      "name": "Lead found?"
+      "id": "5f4fe422-ba5a-4eaa-9f1a-137518217ba4",
+      "name": "If"
     },
     {
       "parameters": {
-        "respondWith": "json",
-        "responseBody": "{\n  \"error\": \"not_found\"\n}",
-        "options": {
-          "responseCode": 404,
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          }
-        }
-      },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        16,
-        224
-      ],
-      "id": "829a02ce-9750-4fe4-bd4f-10119273b458",
-      "name": "Respond 404"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 4
-          },
-          "conditions": [
-            {
-              "id": "920af1a8-88b2-4954-a75d-8fe1a1bdc49d",
-              "leftValue": "={{ String($json.status || '') }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "looseTypeValidation": true,
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.4,
-      "position": [
-        16,
-        -80
-      ],
-      "id": "d11cc0cc-6031-42c5-84e4-ca409c39033c",
-      "name": "Still unprocessed?"
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "{\n  \"error\": \"already_taken\"\n}",
-        "options": {
-          "responseCode": 409,
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          }
-        }
-      },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        272,
-        96
-      ],
-      "id": "8d268e81-5fef-4b23-a656-5594fe88521f",
-      "name": "Respond 409"
-    },
-    {
-      "parameters": {
-        "resource": "row",
         "operation": "update",
         "dataTableId": {
           "__rl": true,
@@ -182,17 +89,10 @@
           "cachedResultName": "Заявки",
           "cachedResultUrl": "/projects/HhE1hVw6vaPZtsD3/datatables/nafIa5wvOOCylWOh"
         },
-        "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
-              "keyName": "id",
-              "condition": "eq",
               "keyValue": "={{ $json.id }}"
-            },
-            {
-              "keyName": "status",
-              "condition": "isEmpty"
             }
           ]
         },
@@ -202,7 +102,88 @@
             "status": "processed",
             "processed_at": "={{ $now.toISO() }}"
           },
+          "matchingColumns": [],
           "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "comment",
+              "displayName": "comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "utm_source",
+              "displayName": "utm_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "utm_medium",
+              "displayName": "utm_medium",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "utm_campaign",
+              "displayName": "utm_campaign",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "client_id",
+              "displayName": "client_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
             {
               "id": "status",
               "displayName": "status",
@@ -222,6 +203,46 @@
               "type": "string",
               "readOnly": false,
               "removed": false
+            },
+            {
+              "id": "reminded_at",
+              "displayName": "reminded_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "interest",
+              "displayName": "interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "preferred_time",
+              "displayName": "preferred_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
             }
           ],
           "attemptToConvertTypes": false,
@@ -232,215 +253,191 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        272,
-        -176
+        384,
+        -144
       ],
-      "id": "29f4da4f-f409-4eed-8587-d107d4d2cbdf",
-      "name": "Mark as processed",
-      "alwaysOutputData": true
+      "id": "ba5177e2-67a4-4868-b862-1e540fe73d20",
+      "name": "Update row(s)"
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 4
-          },
-          "conditions": [
-            {
-              "id": "7ffb0358-b6e5-4cf8-ab3c-574f1c52c3b4",
-              "leftValue": "={{ Number($json.id || 0) }}",
-              "rightValue": 0,
-              "operator": {
-                "type": "number",
-                "operation": "gt"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "looseTypeValidation": true,
         "options": {}
       },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.4,
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
       "position": [
-        512,
+        880,
         -176
       ],
-      "id": "eba25223-9ac4-430e-bd72-9d005ade3ec7",
-      "name": "Update succeeded?"
+      "id": "909709da-e7dd-4578-9970-22a44c3a3582",
+      "name": "Respond to Webhook"
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "{\n  \"ok\": true\n}",
+        "responseBody": "{\n  \"ok\": false,\n  \"error\": \"Заявка не найдена\"\n}",
         "options": {
-          "responseCode": 200,
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          }
+          "responseCode": 404
         }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        752,
-        -272
+        384,
+        48
       ],
-      "id": "a1dbf945-e895-447f-9a37-0c27b1c7c175",
-      "name": "Respond 200"
+      "id": "eb2239ce-e514-4acf-9e61-6a54bdd3735e",
+      "name": "Respond to Webhook1"
     },
     {
       "parameters": {
-        "respondWith": "json",
-        "responseBody": "{\n  \"error\": \"already_taken\"\n}",
-        "options": {
-          "responseCode": 409,
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          }
-        }
+        "method": "POST",
+        "url": "https://api-metrika.yandex.net/management/v1/counter/114937232/offline_conversions/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
       },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
       "position": [
-        752,
-        -80
+        720,
+        -208
       ],
-      "id": "2120a0ae-2382-4326-8c14-828656f2aede",
-      "name": "Respond 409 after race"
+      "id": "347c1d64-717f-4cfb-9de8-9ad038eed2e8",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "OGgUXQrAtqT7SFg3",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst lead = $('Get row(s)').first().json;\n\nconst clientId = String(lead.client_id ?? '').trim();\nif (!clientId) {\n  throw new Error('В найденной заявке отсутствует client_id');\n}\n\nconst processedAt =\n  item.json.processed_at ??\n  $('Update row(s)').first().json.processed_at;\n\nif (typeof processedAt !== 'string' || !processedAt.trim()) {\n  throw new Error('У обработанной заявки отсутствует processed_at');\n}\n\nconst timestamp = Date.parse(processedAt);\nif (!Number.isFinite(timestamp)) {\n  throw new Error('Не удалось разобрать processed_at');\n}\n\nconst dateTime = Math.floor(timestamp / 1000);\nconst csvCell = (value) => `\"${String(value).replace(/\"/g, '\"\"')}\"`;\n\nconst csv = [\n  'ClientId,Target,DateTime',\n  `${csvCell(clientId)},${csvCell('lead_processed')},${dateTime}`,\n].join('\\r\\n') + '\\r\\n';\n\nconst file = await this.helpers.prepareBinaryData(\n  Buffer.from(csv, 'utf8'),\n  'offline-conversions.csv',\n  'text/csv',\n);\n\nreturn [{\n  json: { ...item.json },\n  binary: {\n    ...(item.binary || {}),\n    data: file,\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        -288
+      ],
+      "id": "c75b57e8-fb7f-402a-845b-f575466decd1",
+      "name": "Code in JavaScript"
     }
   ],
-  "pinData": {},
+  "pinData": {
+    "HTTP Request": [
+      {
+        "json": {
+          "name": "First item",
+          "code": 1
+        }
+      },
+      {
+        "json": {
+          "name": "Second item",
+          "code": 2
+        }
+      }
+    ]
+  },
   "connections": {
     "Webhook": {
       "main": [
         [
           {
-            "node": "Find lead by ID",
+            "node": "Get row(s)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Find lead by ID": {
+    "Get row(s)": {
       "main": [
         [
           {
-            "node": "Lead found?",
+            "node": "If",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Lead found?": {
+    "If": {
       "main": [
         [
           {
-            "node": "Still unprocessed?",
+            "node": "Update row(s)",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Respond 404",
+            "node": "Respond to Webhook1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Still unprocessed?": {
+    "Update row(s)": {
       "main": [
         [
           {
-            "node": "Mark as processed",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Respond 409",
+            "node": "Code in JavaScript",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Mark as processed": {
+    "Code in JavaScript": {
       "main": [
         [
           {
-            "node": "Update succeeded?",
+            "node": "HTTP Request",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Update succeeded?": {
+    "HTTP Request": {
       "main": [
         [
           {
-            "node": "Respond 200",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Respond 409 after race",
+            "node": "Respond to Webhook",
             "type": "main",
             "index": 0
           }
         ]
-      ]
-    },
-    "Respond 404": {
-      "main": [
-        []
-      ]
-    },
-    "Respond 409": {
-      "main": [
-        []
-      ]
-    },
-    "Respond 200": {
-      "main": [
-        []
-      ]
-    },
-    "Respond 409 after race": {
-      "main": [
-        []
       ]
     }
   },
   "active": true,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate"
   },
-  "versionId": "aab4b37f-b1ac-4f11-b1ff-3ae74a82421f",
+  "versionId": "845e9c62-8b3d-47d5-81fc-241fce380256",
   "meta": {
     "instanceId": "0423be4ac8f3f8b5ae2c6688433864960c1dab273ebfaf89e92ee40ab4c1f29c"
   },
+  "nodeGroups": [],
+  "id": "hFG0wXvQBm1C7p5m",
   "tags": []
 }
